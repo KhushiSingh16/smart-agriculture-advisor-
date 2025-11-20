@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agriculture Advisor</title>
+
+    <!-- Link CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Smart Agriculture Advisor</h1>
+            <p>Get AI-powered crop recommendations and irrigation plans</p>
+        </div>
+
+        <div class="main-card">
+            <div class="input-section">
+                <h2 style="margin-bottom: 20px; color: #333;">Location & Soil Information</h2>
+                <p style="margin-bottom: 20px; color: #666; font-size: 0.95em;">Enter your location and soil nutrient levels. Weather data will be fetched automatically.</p>
+                
+                <div class="input-group">
+                    <label for="location">📍 Location (City, Country)</label>
+                    <input type="text" id="location" placeholder="e.g., Mumbai, India" required>
+                    <small>Enter city name and country for accurate weather data</small>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="N">🌿 Nitrogen (N) - ppm</label>
+                        <input type="number" id="N" placeholder="e.g., 50" min="0" step="1" required>
+                        <small>Typical range: 0-140</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="P">🌿 Phosphorus (P) - ppm</label>
+                        <input type="number" id="P" placeholder="e.g., 55" min="0" step="1" required>
+                        <small>Typical range: 0-145</small>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="K">🌿 Potassium (K) - ppm</label>
+                        <input type="number" id="K" placeholder="e.g., 40" min="0" step="1" required>
+                        <small>Typical range: 0-205</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ph">🧪 Soil pH</label>
+                        <input type="number" id="ph" placeholder="e.g., 6.5" min="0" max="14" step="0.1" required>
+                        <small>Range: 0-14 (optimal: 6-7)</small>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="getRecommendation()">
+                    🔍 Get Crop Recommendation
+                </button>
+            </div>
+
+            <div id="loadingSection" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing your soil and weather data with AI model...</p>
+            </div>
+            
+            <div id="errorSection" class="error-message" style="display: none;">
+                <p id="errorMessage"></p>
+            </div>
+
+            <div id="resultsSection" class="results-section">
+                <h2 style="margin-bottom: 20px; color: #333;">Your Personalized Agriculture Plan</h2>
+                
+                <div class="result-card">
+                    <h3><span class="icon">🌾</span> Recommended Crop</h3>
+                    <div class="result-card-content" id="cropRecommendation">
+                        <p>Enter your soil and weather information above to get recommendations.</p>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3><span class="icon">💡</span> Farming Tips</h3>
+                    <div class="result-card-content" id="farmingTips">
+                        <p>Farming tips will appear here after you get a recommendation.</p>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3><span class="icon">🌤️</span> Weather Forecast</h3>
+                    <div class="result-card-content" id="weatherForecast">
+                        <p>Weather forecast will appear here after you get a recommendation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js for weather visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Link JavaScript file -->
+    <script src="Script.js"></script>
+</body>
+</html>
